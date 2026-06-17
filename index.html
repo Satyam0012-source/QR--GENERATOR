@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QR Tag — Instant QR Code Generator</title>
+  <meta name="description" content="Turn any link, text, email, phone number or Wi-Fi password into a scannable QR tag. Free, instant, runs entirely in your browser.">
+
+  <!-- Fonts: condensed display face for headlines, humanist sans for body, mono for data -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <p class="eyebrow">SCAN-READY LABELS</p>
+    <h1>Turn anything into a tag<br>you can hold</h1>
+    <p class="subhead">Type a link, a number, a Wi-Fi password — get a QR code back instantly. Nothing you type ever leaves this page.</p>
+  </header>
+
+  <main class="tag-card" id="tagCard">
+
+    <!-- Input half of the tag -->
+    <section class="tag-side tag-input-side" aria-label="QR code content settings">
+
+      <div class="type-tabs" role="tablist" aria-label="Content type">
+        <button class="type-tab is-active" type="button" role="tab" aria-selected="true" data-type="text">Text</button>
+        <button class="type-tab" type="button" role="tab" aria-selected="false" data-type="url">URL</button>
+        <button class="type-tab" type="button" role="tab" aria-selected="false" data-type="email">Email</button>
+        <button class="type-tab" type="button" role="tab" aria-selected="false" data-type="phone">Phone</button>
+        <button class="type-tab" type="button" role="tab" aria-selected="false" data-type="wifi">Wi-Fi</button>
+      </div>
+
+      <!-- Dynamic fields get injected here depending on the active tab -->
+      <div class="field-stack" id="dynamicFields"></div>
+
+      <p class="field-msg" id="fieldMsg" role="alert" aria-live="polite"></p>
+
+      <hr class="divider">
+
+      <div class="control-row">
+        <div class="control-label-row">
+          <label for="sizeRange">Tag size</label>
+          <span class="control-value" id="sizeValue">280 px</span>
+        </div>
+        <input type="range" id="sizeRange" min="160" max="480" step="8" value="280">
+      </div>
+
+      <div class="control-row control-grid">
+        <div class="color-field">
+          <label for="fgColor">Ink color</label>
+          <input type="color" id="fgColor" value="#1f1b16">
+        </div>
+        <div class="color-field">
+          <label for="bgColor">Paper color</label>
+          <input type="color" id="bgColor" value="#ffffff">
+        </div>
+      </div>
+
+      <div class="control-row">
+        <label for="errorLevel">Error correction</label>
+        <select id="errorLevel">
+          <option value="L">Low — smallest pattern</option>
+          <option value="M" selected>Medium — recommended</option>
+          <option value="Q">Quartile — sturdier</option>
+          <option value="H">High — best if adding a logo</option>
+        </select>
+      </div>
+
+    </section>
+
+    <!-- Perforated divider between the two halves of the tag -->
+    <div class="perforation" aria-hidden="true">
+      <span class="punch punch-top"></span>
+      <span class="punch punch-bottom"></span>
+    </div>
+
+    <!-- Output half of the tag -->
+    <section class="tag-side tag-output-side" aria-label="Generated QR code">
+      <div class="qr-stage">
+        <div id="qrcode" class="qr-render" aria-hidden="true"></div>
+        <p class="qr-placeholder" id="qrPlaceholder">Your tag prints here</p>
+      </div>
+
+      <div class="download-row">
+        <button id="downloadPng" class="stamp-btn" type="button" disabled>Download ▸ PNG</button>
+        <button id="copyBtn" class="ghost-btn" type="button" disabled>Copy image</button>
+      </div>
+    </section>
+
+    <span class="grommet" aria-hidden="true"></span>
+  </main>
+
+  <footer class="site-footer">
+    <p><b>Made with &#127892;</b></p>
+    <a style=" color: rgba(246, 239, 227, 0.55);"href="http://digitalheroesco.com/"><b>Built for Digital Heroes</b></a> 
+    <h3 >Created by:</h3>
+    <p>Satyam Dubey <br>dwivedisatyam@gmail.com<br>&#128222;:6388809785 </p> 
+  </footer>
+
+  <!-- QR rendering engine (client-side only, MIT licensed) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
